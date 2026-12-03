@@ -5,7 +5,12 @@ from __future__ import annotations
 from functools import partial
 import logging
 
-from jablotronpy import IncorrectPinCodeException, TooManyRequestsException, UnauthorizedException
+from jablotronpy import (
+    ControlResultUnknownException,
+    IncorrectPinCodeException,
+    TooManyRequestsException,
+    UnauthorizedException,
+)
 
 from homeassistant.components.alarm_control_panel import (
     AlarmControlPanelEntity,
@@ -146,6 +151,16 @@ class JablotronAlarmControlPanel(JablotronEntity, AlarmControlPanelEntity):
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="invalid_pin") from ex
         except TooManyRequestsException as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="rate_limited") from ex
+        except ControlResultUnknownException:
+            # Jablotron Cloud often answers with 502 Bad Gateway although the panel applies the command.
+            _LOGGER.warning(
+                "Jablotron Cloud did not confirm disarm of section '%s', it may still have been applied",
+                self._section_name,
+            )
+            # A coordinator update during the slow request may have already reported the section as disarmed.
+            if self._attr_alarm_state != AlarmControlPanelState.DISARMED:
+                self._attr_alarm_state = AlarmControlPanelState.DISARMING
+                self.async_write_ha_state()
         except Exception as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="alarm_control_failed") from ex
 
@@ -179,6 +194,16 @@ class JablotronAlarmControlPanel(JablotronEntity, AlarmControlPanelEntity):
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="invalid_pin") from ex
         except TooManyRequestsException as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="rate_limited") from ex
+        except ControlResultUnknownException:
+            # Jablotron Cloud often answers with 502 Bad Gateway although the panel applies the command.
+            _LOGGER.warning(
+                "Jablotron Cloud did not confirm arm away of section '%s', it may still have been applied",
+                self._section_name,
+            )
+            # A coordinator update during the slow request may have already reported the section as armed.
+            if self._attr_alarm_state != AlarmControlPanelState.ARMED_AWAY:
+                self._attr_alarm_state = AlarmControlPanelState.ARMING
+                self.async_write_ha_state()
         except Exception as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="alarm_control_failed") from ex
 
@@ -215,6 +240,16 @@ class JablotronAlarmControlPanel(JablotronEntity, AlarmControlPanelEntity):
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="invalid_pin") from ex
         except TooManyRequestsException as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="rate_limited") from ex
+        except ControlResultUnknownException:
+            # Jablotron Cloud often answers with 502 Bad Gateway although the panel applies the command.
+            _LOGGER.warning(
+                "Jablotron Cloud did not confirm arm home of section '%s', it may still have been applied",
+                self._section_name,
+            )
+            # A coordinator update during the slow request may have already reported the section as armed.
+            if self._attr_alarm_state != AlarmControlPanelState.ARMED_HOME:
+                self._attr_alarm_state = AlarmControlPanelState.ARMING
+                self.async_write_ha_state()
         except Exception as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="alarm_control_failed") from ex
 

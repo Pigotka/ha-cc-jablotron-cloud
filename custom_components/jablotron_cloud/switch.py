@@ -7,6 +7,7 @@ import logging
 from typing import Any
 
 from jablotronpy import (
+    ControlResultUnknownException,
     IncorrectPinCodeException,
     JablotronProgrammableGatesGate,
     TooManyRequestsException,
@@ -123,6 +124,13 @@ class JablotronProgrammableGate(JablotronEntity, SwitchEntity):
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="invalid_pin") from ex
         except TooManyRequestsException as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="rate_limited") from ex
+        except ControlResultUnknownException:
+            # Jablotron Cloud often answers with 502 Bad Gateway although the panel applies the command. The
+            # state is left to the next update, because pulse outputs switch back on their own.
+            _LOGGER.warning(
+                "Jablotron Cloud did not confirm turn on of gate '%s', it may still have been applied",
+                self._gate_name,
+            )
         except Exception as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="switch_control_failed") from ex
 
@@ -149,6 +157,13 @@ class JablotronProgrammableGate(JablotronEntity, SwitchEntity):
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="invalid_pin") from ex
         except TooManyRequestsException as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="rate_limited") from ex
+        except ControlResultUnknownException:
+            # Jablotron Cloud often answers with 502 Bad Gateway although the panel applies the command. The
+            # state is left to the next update, because pulse outputs switch back on their own.
+            _LOGGER.warning(
+                "Jablotron Cloud did not confirm turn off of gate '%s', it may still have been applied",
+                self._gate_name,
+            )
         except Exception as ex:
             raise HomeAssistantError(translation_domain=DOMAIN, translation_key="switch_control_failed") from ex
 
