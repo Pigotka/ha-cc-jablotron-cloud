@@ -16,6 +16,7 @@ Cloud-polling hub with 5 entity platforms: alarm_control_panel, binary_sensor, c
 - `async_add_executor_job` for blocking jablotronpy calls
 - Optimistic state updates after control actions
 - Config flow version 3.1; migration from v2 in `async_migrate_entry`
+- `CONF_CLOUD` picks the app the account belongs to (`CLOUDS` in const.py maps it to the vendor id and client version passed to `jablotronpy`); entries created before it have no such key and fall back to `DEFAULT_CLOUD`, so no migration is needed
 
 ## HA Development Guidelines
 These rules come from the Home Assistant developer docs and apply to all code in this integration.

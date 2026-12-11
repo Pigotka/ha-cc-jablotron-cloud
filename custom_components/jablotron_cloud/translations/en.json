@@ -3,6 +3,7 @@
         "step": {
             "user": {
                 "data": {
+                    "cloud": "Cloud service",
                     "username": "Username",
                     "password": "Password",
                     "pin": "PIN (for PGs)",
@@ -13,6 +14,7 @@
             },
             "reconfigure": {
                 "data": {
+                    "cloud": "Cloud service",
                     "username": "Username",
                     "password": "Password",
                     "pin": "PIN (for PGs)",
@@ -23,6 +25,7 @@
             },
             "reauth_confirm": {
                 "data": {
+                    "cloud": "Cloud service",
                     "username": "Username",
                     "password": "Password",
                     "pin": "PIN (for PGs)",
@@ -61,6 +64,14 @@
         },
         "thermostat_off": {
             "message": "Thermostat is switched off, turn it on before setting the temperature!"
+        }
+    },
+    "selector": {
+        "cloud": {
+            "options": {
+                "indexa": "MeinAlarmSystem (Indexa System 9000)",
+                "jablotron": "MyJABLOTRON"
+            }
         }
     }
 }

@@ -68,6 +68,12 @@ If you are not using HACS, you can install this integration manually as follows:
 To successfully set up this integration, you will need the username (email) and password used for the MyJablotron web
 service/mobile app.
 
+Jablotron partners sell the same systems under their own brand with their own app. If you use one of these apps
+instead of MyJablotron, select it as the cloud service, because such an account cannot log in as MyJablotron:
+
+* MyJABLOTRON (default)
+* MeinAlarmSystem (Indexa System 9000)
+
 The integration allows you to modify the following parameters:
 
 * Default pin used to control PGs
