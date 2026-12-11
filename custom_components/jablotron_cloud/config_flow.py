@@ -15,8 +15,9 @@ from homeassistant.const import (
     CONF_TIMEOUT,
     CONF_USERNAME,
 )
+from homeassistant.helpers.selector import SelectSelector, SelectSelectorConfig, SelectSelectorMode
 
-from .const import DOMAIN
+from .const import CLOUDS, CONF_CLOUD, DEFAULT_CLOUD, DOMAIN
 from .jablotron import JablotronClient
 
 _LOGGER = logging.getLogger(__name__)
@@ -27,6 +28,13 @@ def get_schema(config: dict) -> vol.Schema:
 
     return vol.Schema(
         {
+            vol.Required(CONF_CLOUD, default=config.get(CONF_CLOUD, DEFAULT_CLOUD)): SelectSelector(
+                SelectSelectorConfig(
+                    mode=SelectSelectorMode.DROPDOWN,
+                    options=[DEFAULT_CLOUD, *sorted(CLOUDS.keys() - {DEFAULT_CLOUD})],
+                    translation_key=CONF_CLOUD,
+                )
+            ),
             vol.Required(CONF_USERNAME, default=config.get(CONF_USERNAME, "")): str,
             vol.Required(CONF_PASSWORD): str,
             vol.Optional(CONF_PIN, default=config.get(CONF_PIN, "")): str,
@@ -80,7 +88,9 @@ def validate_credentials(user_input: dict) -> None:
     """Validate that user entered valid credentials."""
 
     # Initialize Jablotron client and validate entered credentials
-    client = JablotronClient(user_input[CONF_USERNAME], user_input[CONF_PASSWORD])
+    client = JablotronClient(
+        user_input[CONF_USERNAME], user_input[CONF_PASSWORD], cloud=user_input.get(CONF_CLOUD, DEFAULT_CLOUD)
+    )
     client.validate_login()
 
 

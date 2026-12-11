@@ -6,6 +6,8 @@ from homeassistant.const import Platform
 
 # Integration constants
 ALARM_EVENT_TYPE = "ALARM"
+CONF_CLOUD = "cloud"
+DEFAULT_CLOUD = "jablotron"
 DOMAIN = "jablotron_cloud"
 UNSUPPORTED_SERVICES = ["FUTURA2", "AMBIENTA", "VOLTA", "LOGBOOK"]
 PLATFORMS: list[Platform] = [
@@ -15,6 +17,13 @@ PLATFORMS: list[Platform] = [
     Platform.SENSOR,
     Platform.SWITCH,
 ]
+
+# Apps whose accounts live on the Jablotron Cloud API, as (vendor id, client version). Partners sell Jablotron
+# systems under their own brand with their own app, and such an account can only log in as that app.
+CLOUDS: dict[str, tuple[str, str]] = {
+    "indexa": ("INDEXA:System9000", "OEMJ-PUB-IOS-8.9.0.4444"),
+    DEFAULT_CLOUD: ("JABLOTRON:Jablotron", "MYJ-PUB-ANDROID-15"),
+}
 
 # Jablotron states as Home Assistant states
 SECTION_STATE_AS_ALARM_STATE = {

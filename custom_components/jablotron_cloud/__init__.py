@@ -31,7 +31,7 @@ from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.entity_registry import async_migrate_entries
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import PLATFORMS, UNSUPPORTED_SERVICES
+from .const import CONF_CLOUD, DEFAULT_CLOUD, PLATFORMS, UNSUPPORTED_SERVICES
 from .jablotron import JablotronClient
 from .types import JablotronServiceCapabilities, JablotronServiceData
 from .utils import update_unique_id
@@ -49,7 +49,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: JablotronConfigEntry) ->
     password: str = entry.data[CONF_PASSWORD]
     default_pin: str = entry.data[CONF_PIN]
     force_arm: bool = entry.data[CONF_FORCE_UPDATE]
-    client = JablotronClient(username, password, default_pin, force_arm)
+    cloud: str = entry.data.get(CONF_CLOUD, DEFAULT_CLOUD)
+    client = JablotronClient(username, password, default_pin, force_arm, cloud)
 
     _LOGGER.debug("Preparing Jablotron data update coordinator")
     scan_interval: int = entry.data[CONF_SCAN_INTERVAL]

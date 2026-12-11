@@ -16,7 +16,7 @@ from jablotronpy import (
     UnauthorizedException,
 )
 
-from .const import THERMO_CONFIRM_INTERVAL, THERMO_CONFIRM_TIMEOUT
+from .const import CLOUDS, DEFAULT_CLOUD, THERMO_CONFIRM_INTERVAL, THERMO_CONFIRM_TIMEOUT
 from .types import JablotronServiceData
 
 _LOGGER = logging.getLogger(__name__)
@@ -31,6 +31,7 @@ class JablotronClient:
         password: str,
         default_pin: str | None = None,
         force_arm: bool = True,
+        cloud: str = DEFAULT_CLOUD,
     ) -> None:
         """Initialize Jablotron client."""
 
@@ -39,6 +40,7 @@ class JablotronClient:
         self._username = username
         self._password = password
         self._default_pin = default_pin
+        self._vendor_id, self._client_version = CLOUDS[cloud]
         # The bridge doubles as the session marker: None means not logged in, and a
         # bridge instance carries the session cookie set by perform_login().
         self._bridge: Jablotron | None = None
@@ -68,7 +70,13 @@ class JablotronClient:
                 # A fresh bridge is created for every login so the login request is not sent
                 # with a stale session cookie, and it is assigned only after the login
                 # succeeds, so a failed login never leaves a broken session behind.
-                bridge = Jablotron(self._username, self._password, self._default_pin)
+                bridge = Jablotron(
+                    self._username,
+                    self._password,
+                    self._default_pin,
+                    vendor_id=self._vendor_id,
+                    client_version=self._client_version,
+                )
                 bridge.perform_login()
                 self._bridge = bridge
             return self._bridge

@@ -3,6 +3,7 @@
         "step": {
             "user": {
                 "data": {
+                    "cloud": "Cloudová služba",
                     "username": "Užívateľské meno",
                     "password": "Heslo",
                     "pin": "PIN (pre PGs)",
@@ -13,6 +14,7 @@
             },
             "reconfigure": {
                 "data": {
+                    "cloud": "Cloudová služba",
                     "username": "Užívateľské meno",
                     "password": "Heslo",
                     "pin": "PIN (pre PGs)",
@@ -23,6 +25,7 @@
             },
             "reauth_confirm": {
                 "data": {
+                    "cloud": "Cloudová služba",
                     "username": "Užívateľské meno",
                     "password": "Heslo",
                     "pin": "PIN (pre PGs)",
@@ -61,6 +64,14 @@
         },
         "thermostat_off": {
             "message": "Termostat je vypnutý, pred nastavením teploty ho zapnite!"
+        }
+    },
+    "selector": {
+        "cloud": {
+            "options": {
+                "indexa": "MeinAlarmSystem (Indexa System 9000)",
+                "jablotron": "MyJABLOTRON"
+            }
         }
     }
 }

@@ -3,6 +3,7 @@
         "step": {
             "user": {
                 "data": {
+                    "cloud": "Cloudservice",
                     "username": "Gebruikersnaam",
                     "password": "Wachtwoord",
                     "pin": "PIN (voor PG's)",
@@ -13,6 +14,7 @@
             },
             "reconfigure": {
                 "data": {
+                    "cloud": "Cloudservice",
                     "username": "Gebruikersnaam",
                     "password": "Wachtwoord",
                     "pin": "PIN (voor PG's)",
@@ -23,6 +25,7 @@
             },
             "reauth_confirm": {
                 "data": {
+                    "cloud": "Cloudservice",
                     "username": "Gebruikersnaam",
                     "password": "Wachtwoord",
                     "pin": "PIN (voor PG's)",
@@ -61,6 +64,14 @@
         },
         "thermostat_off": {
             "message": "De thermostaat is uitgeschakeld, schakel hem in voordat u de temperatuur instelt!"
+        }
+    },
+    "selector": {
+        "cloud": {
+            "options": {
+                "indexa": "MeinAlarmSystem (Indexa System 9000)",
+                "jablotron": "MyJABLOTRON"
+            }
         }
     }
 }
